@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>池田誠剛 × Digital Performance Lab</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --panel: #111a2b;
+      --panel-2: #16233a;
+      --text: #e8eef8;
+      --muted: #aebbd0;
+      --line: rgba(255,255,255,0.10);
+      --accent: #7dd3fc;
+      --accent-2: #86efac;
+      --shadow: 0 18px 40px rgba(0,0,0,0.28);
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Yu Gothic", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(125, 211, 252, 0.14), transparent 28%),
+        radial-gradient(circle at top right, rgba(134, 239, 172, 0.10), transparent 25%),
+        linear-gradient(180deg, #08101d 0%, #0b1220 100%);
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(8, 16, 29, 0.72);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: var(--shadow);
+    }
+
+    .nav {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav a:hover { color: var(--text); }
+
+    .hero {
+      padding: 88px 0 52px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .hero-card, .panel {
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-copy {
+      padding: 42px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid rgba(125, 211, 252, 0.22);
+      border-radius: 999px;
+      color: var(--accent);
+      background: rgba(125, 211, 252, 0.08);
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0 0 14px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    h1 {
+      font-size: clamp(34px, 6vw, 58px);
+      max-width: 12ch;
+    }
+
+    h2 {
+      font-size: clamp(26px, 4vw, 38px);
+      margin-bottom: 18px;
+    }
+
+    h3 {
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    p { margin: 0 0 14px; color: var(--muted); }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      font-weight: 700;
+      transition: 0.2s ease;
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, var(--accent), #93c5fd);
+      color: #062033;
+      border: none;
+    }
+
+    .btn.secondary {
+      background: rgba(255,255,255,0.03);
+      color: var(--text);
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .stat-panel {
+      padding: 26px;
+      display: grid;
+      gap: 16px;
+      grid-template-rows: auto auto 1fr;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .stat {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--line);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 24px;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    section {
+      padding: 22px 0 34px;
+    }
+
+    .section-head {
+      margin-bottom: 18px;
+      max-width: 780px;
+    }
+
+    .grid-4, .grid-3, .grid-2 {
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+
+    .card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, rgba(125,211,252,0.18), rgba(134,239,172,0.18));
+      border: 1px solid rgba(255,255,255,0.08);
+      color: var(--text);
+      font-size: 18px;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .kpi {
+      padding: 18px;
+      text-align: center;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--line);
+    }
+
+    .kpi strong {
+      display: block;
+      font-size: 24px;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .content-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 250px;
+    }
+
+    .tag {
+      display: inline-flex;
+      width: fit-content;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--accent);
+      background: rgba(125, 211, 252, 0.08);
+      border: 1px solid rgba(125, 211, 252, 0.18);
+    }
+
+    .article {
+      padding: 30px;
+    }
+
+    .article .lead {
+      font-size: 17px;
+      color: #d9e7f7;
+    }
+
+    .article ol {
+      margin: 16px 0 0;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    .article li { margin-bottom: 16px; }
+    .article li strong { color: var(--text); }
+
+    .chat-layout {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .question-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .question-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 14px;
+      color: var(--text);
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--line);
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .question-btn:hover {
+      background: rgba(255,255,255,0.06);
+      transform: translateY(-1px);
+    }
+
+    .chatbox {
+      padding: 20px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      border: 1px solid var(--line);
+      min-height: 420px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .bubble {
+      max-width: 92%;
+      padding: 14px 16px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      white-space: pre-line;
+    }
+
+    .bubble.user {
+      align-self: flex-end;
+      background: rgba(125, 211, 252, 0.10);
+    }
+
+    .bubble.bot {
+      align-self: flex-start;
+      background: rgba(255,255,255,0.04);
+    }
+
+    .chat-input-wrap {
+      margin-top: auto;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+    }
+
+    .chat-input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      outline: none;
+      background: rgba(5, 12, 22, 0.56);
+      color: var(--text);
+    }
+
+    .chat-input::placeholder { color: #91a4bf; }
+
+    .list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    .footer {
+      padding: 42px 0 70px;
+      color: var(--muted);
+    }
+
+    .footer-card {
+      padding: 28px;
+    }
+
+    .small {
+      font-size: 13px;
+      color: #90a0b7;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid, .chat-layout, .grid-3, .grid-4, .grid-2, .kpi-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 12px 0;
+      }
+
+      .hero-copy, .article { padding: 26px; }
+      .stats { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .container { width: min(var(--max), calc(100% - 20px)); }
+      .hero { padding-top: 70px; }
+      .stats { grid-template-columns: 1fr; }
+      h1 { max-width: none; }
+      .nav { gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-badge"></div>
+        <div>Ikeda Digital Performance Lab</div>
+      </div>
+      <nav class="nav">
+        <a href="#about">概要</a>
+        <a href="#value">できること</a>
+        <a href="#contents">知見コンテンツ</a>
+        <a href="#chat">AIチャット</a>
+        <a href="#future">展開</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="about">
+      <div class="container hero-grid">
+        <div class="hero-card hero-copy">
+          <div class="eyebrow">現場の知見を、AIとデジタルで次のステージへ</div>
+          <h1>コンディション管理の知見を、資産に変える。</h1>
+          <p>
+            トップレベルの現場で培われたコンディション管理、フィジカル調整、選手支援の知見は、
+            チームづくりに直結する極めて価値の高い資産です。
+          </p>
+          <p>
+            その知見を、AIやデジタルツールによって整理し、可視化し、必要な場面ですぐ使える形にすることで、
+            現場の判断力、共有力、再現性はさらに高めることができます。
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#contents">知見コンテンツを見る</a>
+            <a class="btn secondary" href="#chat">AIチャットを試す</a>
+          </div>
+        </div>
+
+        <aside class="hero-card stat-panel">
+          <h3>このデモで伝えたいこと</h3>
+          <p>専門家の頭の中にある価値を、検索できる知識・共有できる仕組み・対話できる体験に変える。</p>
+          <div class="stats">
+            <div class="stat"><strong>知見の蓄積</strong><span class="small">経験・判断基準・観察ポイント</span></div>
+            <div class="stat"><strong>状況別参照</strong><span class="small">連戦・復帰期・遠征・暑熱環境</span></div>
+            <div class="stat"><strong>AI対話支援</strong><span class="small">ケース別に考え方を引き出す</span></div>
+            <div class="stat"><strong>チーム共有</strong><span class="small">監督・コーチ・メディカルとの共通言語</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="value">
+      <div class="container">
+        <div class="section-head">
+          <h2>デジタルで、仕事はさらにパワーアップできる</h2>
+          <p>
+            デジタルは現場を置き換えるものではなく、現場の価値をさらに強くするための仕組みです。
+            個人の経験を、残せる知識、共有できる知識、再利用できる知識へと変えていきます。
+          </p>
+        </div>
+
+        <div class="grid-4">
+          <div class="card">
+            <div class="icon">1</div>
+            <h3>知見を蓄積する</h3>
+            <p>日々の経験、判断基準、観察ポイント、調整方法を、検索できる形で整理・保存します。</p>
+          </div>
+          <div class="card">
+            <div class="icon">2</div>
+            <h3>必要な場面ですぐ参照</h3>
+            <p>連戦、遠征後、復帰期、コンディション低下時など、状況別に必要な情報へすぐアクセスできます。</p>
+          </div>
+          <div class="card">
+            <div class="icon">3</div>
+            <h3>AIと対話しながら考える</h3>
+            <p>蓄積された知見をもとに、ケースごとの考え方をチャット形式で確認できます。</p>
+          </div>
+          <div class="card">
+            <div class="icon">4</div>
+            <h3>チームで共有する</h3>
+            <p>監督、コーチ、トレーナー、メディカル、フィジカル担当の間で共通理解をつくりやすくします。</p>
+          </div>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi"><strong>整理</strong><span class="small">判断基準の見える化</span></div>
+          <div class="kpi"><strong>継承</strong><span class="small">若手スタッフ育成</span></div>
+          <div class="kpi"><strong>検索</strong><span class="small">必要な時に即アクセス</span></div>
+          <div class="kpi"><strong>対話</strong><span class="small">AIで知見を引き出す</span></div>
+          <div class="kpi"><strong>共有</strong><span class="small">スタッフ間の共通言語化</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contents">
+      <div class="container">
+        <div class="section-head">
+          <h2>知見コンテンツの見本</h2>
+          <p>ここでは、池田誠剛氏が持つような価値ある情報を、どのような形でデジタル資産にできるかを示しています。</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card content-card">
+            <span class="tag">連戦マネジメント</span>
+            <h3>連戦時のコンディション管理で重視すべき視点</h3>
+            <p>試合間隔が短い時期において、疲労把握、回復促進、練習強度調整をどう考えるか。</p>
+            <a class="btn secondary" href="#sample-article">続きを読む</a>
+          </article>
+          <article class="card content-card">
+            <span class="tag">観察と判断</span>
+            <h3>コンディション低下の兆候と観察ポイント</h3>
+            <p>数値だけでは見えない変化を、どこでどう感じ取り、どう判断につなげるか。</p>
+            <a class="btn secondary" href="#sample-article">続きを読む</a>
+          </article>
+          <article class="card content-card">
+            <span class="tag">復帰プロセス</span>
+            <h3>ケガ復帰期の段階的な負荷調整</h3>
+            <p>復帰を急がず、しかし遅らせすぎず、競技復帰へつなげるための段階設計。</p>
+            <a class="btn secondary" href="#sample-article">続きを読む</a>
+          </article>
+          <article class="card content-card">
+            <span class="tag">個別最適化</span>
+            <h3>ポジション別・年齢別の留意点</h3>
+            <p>求められる動きや回復特性の違いを踏まえた個別対応の考え方。</p>
+            <a class="btn secondary" href="#sample-article">続きを読む</a>
+          </article>
+          <article class="card content-card">
+            <span class="tag">遠征対応</span>
+            <h3>遠征・移動・睡眠を踏まえた調整</h3>
+            <p>移動負荷や睡眠環境の変化が選手に与える影響と、その対処。</p>
+            <a class="btn secondary" href="#sample-article">続きを読む</a>
+          </article>
+          <article class="card content-card">
+            <span class="tag">共通言語</span>
+            <h3>スタッフ間で共有すべき判断基準</h3>
+            <p>主観と客観、現場感覚とデータをどう結びつけていくか。</p>
+            <a class="btn secondary" href="#sample-article">続きを読む</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="sample-article">
+      <div class="container">
+        <div class="panel article">
+          <div class="section-head">
+            <h2>サンプルコンテンツ</h2>
+            <p class="lead">連戦時に本当に必要なのは、疲労を単純に減らすことではなく、次の試合で力を発揮できる状態へ整えることです。</p>
+          </div>
+
+          <h3>連戦時のコンディション管理で重要な5つの視点</h3>
+          <ol>
+            <li><strong>疲労をどう見抜くか</strong><br>疲労は、走行データや心拍などの数値だけで判断できるものではありません。動きのキレ、反応速度、表情、会話のトーン、準備の仕方など、現場で感じ取る情報も重要です。</li>
+            <li><strong>数値と主観を両方使う</strong><br>GPS、心拍、睡眠、コンディション申告などの情報は有効ですが、最終的には現場での観察と結びつけることで意味を持ちます。数字だけでも、感覚だけでも不十分です。</li>
+            <li><strong>回復手段の優先順位を整理する</strong><br>すべてを行うのではなく、試合間隔、移動、出場時間、個人差を踏まえて、その日に最優先で行うべき回復手段を選ぶことが必要です。</li>
+            <li><strong>練習強度をどう落とすか</strong><br>負荷を下げるといっても、単純に全体量を減らすだけではありません。刺激を残すべき部分と落とすべき部分を分け、パフォーマンスを落とさずに回復を促す工夫が求められます。</li>
+            <li><strong>個別対応と全体運用のバランス</strong><br>チーム運営としての統一感を保ちながら、必要な選手には個別の調整を行う。このバランスが、連戦を乗り切るうえで非常に重要です。</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="chat">
+      <div class="container">
+        <div class="section-head">
+          <h2>AIチャットデモ</h2>
+          <p>実際の知見データベースやNotebookLM、外部チャットボットと接続すれば、ここを本格的な対話支援に拡張できます。下は見本デモです。</p>
+        </div>
+
+        <div class="chat-layout">
+          <div class="card">
+            <h3>質問例</h3>
+            <div class="question-list">
+              <button class="question-btn" data-question="3連戦の2戦目終了後、回復で最優先すべきことは？">3連戦の2戦目終了後、回復で最優先すべきことは？</button>
+              <button class="question-btn" data-question="復帰期の選手の負荷をどの段階で上げるべきか？">復帰期の選手の負荷をどの段階で上げるべきか？</button>
+              <button class="question-btn" data-question="主力選手に疲労兆候が見られた時、まず何を確認するべきか？">主力選手に疲労兆候が見られた時、まず何を確認するべきか？</button>
+              <button class="question-btn" data-question="年齢の高い選手と若手選手で回復対応をどう変えるべきか？">年齢の高い選手と若手選手で回復対応をどう変えるべきか？</button>
+              <button class="question-btn" data-question="データ上は問題なく見えるが現場感覚で気になる場合、どう考えるか？">データ上は問題なく見えるが現場感覚で気になる場合、どう考えるか？</button>
+            </div>
+          </div>
+
+          <div class="chatbox" id="chatbox">
+            <div class="bubble bot">こんにちは。私は「池田誠剛 × Digital Performance Lab」のデモチャットです。
+
+連戦、復帰期、遠征後、睡眠、観察ポイントなどについて質問できます。左の質問例を押すか、下の入力欄から試してください。</div>
+
+            <div class="chat-input-wrap">
+              <input id="chatInput" class="chat-input" type="text" placeholder="例：連戦時の練習強度をどう落とすべきか？" />
+              <button id="sendBtn" class="btn primary" type="button">送信</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="future">
+      <div class="container">
+        <div class="section-head">
+          <h2>今後の展開イメージ</h2>
+          <p>この仕組みは、講義・研修・スタッフ共有・ナレッジ継承・AIアシスタントまで広げることができます。</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>実装できる機能</h3>
+            <ul class="list">
+              <li>ケース別ナレッジデータベース</li>
+              <li>動画と連動した解説コンテンツ</li>
+              <li>試合スケジュールに応じた調整支援</li>
+              <li>コンディション入力とコメント管理</li>
+              <li>スタッフ向けダッシュボード</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>将来の価値</h3>
+            <ul class="list">
+              <li>判断の共通化</li>
+              <li>若手スタッフ育成への活用</li>
+              <li>専門知見の組織資産化</li>
+              <li>AIによる知見の再編集</li>
+              <li>チーム内限定の対話型アシスタント化</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="panel footer-card">
+        <h3>現場の価値を、次の世代へ。</h3>
+        <p>
+          本当に価値のある知見は、現場の中で磨かれてきた判断の積み重ねにあります。
+          デジタルによってそれを整理し、つなぎ、広げていくことで、個人の経験は組織の力へと変わります。
+        </p>
+        <p class="small">Demo concept site for presenting how elite performance knowledge can be expanded through AI and digital tools.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const chatbox = document.getElementById('chatbox');
+    const chatInput = document.getElementById('chatInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const questionButtons = document.querySelectorAll('.question-btn');
+
+    const answerMap = [
+      {
+        keywords: ['3連戦', '2戦目', '回復'],
+        answer: '最優先は、次戦に向けて「回復の質」を落とさないことです。\n\n見るべきは、出場時間、移動負荷、睡眠、筋疲労の残り方、反応速度の落ち方です。全員同じ回復メニューではなく、出場状況と個人差で優先順位を分けることが重要です。\n\nデジタル化すると、こうした判断基準をケース別に検索・共有できます。'
+      },
+      {
+        keywords: ['復帰期', '負荷'],
+        answer: '復帰期は、痛みの有無だけでなく、強度への再適応と再受傷リスクの両方を見る必要があります。\n\n直線走、方向転換、接触、反復強度、翌日の反応という順で段階を整理し、数字と現場感覚を両方使って進めます。\n\nこのサイトでは、その段階設計を知識コンテンツとして蓄積できます。'
+      },
+      {
+        keywords: ['主力選手', '疲労兆候', '確認'],
+        answer: 'まず確認すべきは、本人の主観、睡眠、筋の張り、ウォームアップ時の動き、プレー中の反応速度です。\n\nデータが正常でも、現場感覚で違和感がある場合は、その違和感を無視しないことが重要です。経験者の観察ポイントをAIで引き出せる形にすることが、この仕組みの価値です。'
+      },
+      {
+        keywords: ['年齢', '若手', '回復対応'],
+        answer: '年齢の高い選手は、回復の立ち上がりや筋疲労の残り方に配慮が必要です。一方で若手は、負荷を受けられる反面、自己申告の精度やペース配分に差が出ることがあります。\n\n同じメニューを配るのではなく、共通原則の中で個別最適化する考え方が必要です。'
+      },
+      {
+        keywords: ['データ上', '問題なく', '現場感覚'],
+        answer: '数字が問題なくても、現場で気になるなら、その違和感は重要な情報です。\n\nデータは判断材料の一部であり、観察力を置き換えるものではありません。理想は、経験知をデジタルで整理し、違和感の意味を言語化・共有できる状態にすることです。'
+      }
+    ];
+
+    function appendBubble(text, role) {
+      const bubble = document.createElement('div');
+      bubble.className = `bubble ${role}`;
+      bubble.textContent = text;
+      chatbox.insertBefore(bubble, chatbox.querySelector('.chat-input-wrap'));
+      bubble.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    }
+
+    function getAnswer(question) {
+      const q = question.toLowerCase();
+      for (const item of answerMap) {
+        if (item.keywords.some(keyword => q.includes(keyword.toLowerCase()))) {
+          return item.answer;
+        }
+      }
+      return 'ありがとうございます。\n\nこのデモでは、実際には池田誠剛氏の知見データベースやNotebookLM、外部AIと接続して回答を返す想定です。\n\nここで伝えたいのは、専門家の頭の中にある判断基準を、検索・共有・対話できる形に変えられるという点です。';
+    }
+
+    function handleQuestion(question) {
+      if (!question.trim()) return;
+      appendBubble(question, 'user');
+      const answer = getAnswer(question);
+      setTimeout(() => appendBubble(answer, 'bot'), 280);
+      chatInput.value = '';
+    }
+
+    questionButtons.forEach(btn => {
+      btn.addEventListener('click', () => handleQuestion(btn.dataset.question));
+    });
+
+    sendBtn.addEventListener('click', () => handleQuestion(chatInput.value));
+    chatInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') handleQuestion(chatInput.value);
+    });
+  </script>
+</body>
+</html>
